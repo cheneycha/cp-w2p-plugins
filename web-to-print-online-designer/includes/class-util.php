@@ -48,8 +48,8 @@ class Nbdesigner_IO {
                     $files[] = $folder . '/' . $file;
                 }
             }
+            @closedir( $dir );
         }
-        @closedir( $dir );
         return $files;
     }
     public static function get_list_folder( $folder = '', $levels = 100 ){
@@ -69,8 +69,8 @@ class Nbdesigner_IO {
                     }
                 }    
             }
+            @closedir( $dir );
         }
-        @closedir( $dir );
         return $folders;
     }
     public static function delete_folder( $path ) {
