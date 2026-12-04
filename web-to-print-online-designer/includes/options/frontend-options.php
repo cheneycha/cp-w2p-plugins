@@ -2360,7 +2360,7 @@ if( !class_exists( 'NBD_FRONTEND_PRINTING_OPTIONS' ) ){
         }
         public function quick_view(){
             global $woocommerce, $post;
-            $product_id = absint( $_GET['product'] );
+            $product_id = isset( $_GET['product'] ) ? absint( $_GET['product'] ) : 0;
             $mode       = isset( $_GET['mode'] ) ? $_GET['mode'] : 'editor';
             if ( $product_id ) {
                 $post = get_post($product_id);

@@ -1,14 +1,16 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { exit;} ?>
 <?php
-    $folder     = wc_clean( $_GET['nbd_share_id'] );
+    $folder     = isset( $_GET['nbd_share_id'] ) ? wc_clean( $_GET['nbd_share_id'] ) : '';
     $path       = NBDESIGNER_CUSTOMER_DIR . '/' . $folder . '/preview';
-    $images     = Nbdesigner_IO::get_list_images( $path, 1 );
-    $images     = nbd_sort_file_by_side( $images );
+    $images     = '' !== $folder ? Nbdesigner_IO::get_list_images( $path, 1 ) : array();
+    $images     = is_array( $images ) ? nbd_sort_file_by_side( $images ) : array();
     $product    = wc_get_product( $variation_id ? $variation_id : $product_id );
-    if( count( $images ) ){
+    $image_url  = '';
+    $url        = '';
+    if( is_array( $images ) && count( $images ) ){
         $image_url = Nbdesigner_IO::wp_convert_path_to_url( reset( $images ) );
     }
-    if( isset( $_GET['nbd_share_id'] ) && $_GET['nbd_share_id'] != '' ){
+    if( $folder !== '' ){
         $url = add_query_arg(
             array(
                 't'                 => isset( $_GET['t'] ) ? $_GET['t'] : time(),

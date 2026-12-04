@@ -1750,7 +1750,7 @@ function nbd_get_product_info( $product_id, $variation_id, $nbd_item_key = '', $
             $data['design'] = nbd_get_data_from_json( $ref_path . '/design.json' );
         }
         $data['fonts']          = nbd_get_data_from_json( $ref_path . '/used_font.json' );
-        $data['ref']            = unserialize( file_get_contents( $ref_path . '/product.json' ) );
+        $data['ref']            = file_exists( $ref_path . '/product.json' ) ? unserialize( file_get_contents( $ref_path . '/product.json' ) ) : array();
         $data['config_ref']     = nbd_get_data_from_json( $ref_path . '/config.json' );
         $data['is_reference']   = 1;
         nbd_update_hit_template( false, $reference );
@@ -2401,7 +2401,7 @@ function nbd_get_pages(){
 }
 function is_nbd_designer( $user_id ){
     $can_edit_template = get_user_meta( $user_id, 'nbd_create_design');
-    return ( $can_edit_template[0] == 'on' ) ? true : false;
+    return ( is_array( $can_edit_template ) && ! empty( $can_edit_template[0] ) && $can_edit_template[0] == 'on' ) ? true : false;
 }
 function user_can_edit_template( $user_id, $template_id = 0 ){
     $current_user_id = get_current_user_id();
@@ -4921,11 +4921,16 @@ function nbd_download_remote_file( $url, $path ){
     $info = curl_getinfo( $ch );
     if ( $info['http_code'] == 200 ){
         if( $data ){
-            $file = fopen( $path, "w+" );
-            fputs( $file, $data );
-            fclose( $file );
-            return true;
+            wp_mkdir_p( dirname( $path ) );
+            $file = @fopen( $path, "w+" );
+            if ( $file ) {
+                fputs( $file, $data );
+                fclose( $file );
+                curl_close( $ch );
+                return true;
+            }
         }
+        curl_close( $ch );
         return false;
     }
     curl_close( $ch );

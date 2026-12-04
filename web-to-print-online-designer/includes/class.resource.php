@@ -293,8 +293,8 @@ if(!class_exists('NBD_RESOURCE')){
                 //$return = apply_filters('nbod_get_resource_before_send',array('flag' => $flag,'data'=>$data),$rq_type);
                 /*CODTeam task copy/paste*/
                 $return = apply_filters('nbod_get_resource_before_send',array('flag' => $flag,'data'=>$data),$rq_type,$_REQUEST,$_FILES);
-                $flag = $return['flag'];
-                $data = $return['data'];
+                $flag = is_array( $return ) && isset( $return['flag'] ) ? $return['flag'] : $flag;
+                $data = is_array( $return ) && array_key_exists( 'data', $return ) ? $return['data'] : $data;
             }
             wp_send_json(
                 array( 

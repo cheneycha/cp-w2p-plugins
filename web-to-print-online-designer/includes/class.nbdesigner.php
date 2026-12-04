@@ -373,7 +373,7 @@ class Nbdesigner_Plugin {
     }
     public function add_to_cart_text( $text, $product ){
         $option = unserialize( get_post_meta( $product->get_id(), '_nbdesigner_option', true ) );  
-        if( $option['request_quote'] ){
+        if( is_array( $option ) && ! empty( $option['request_quote'] ) ){
             return esc_html__( 'Get a Quote', 'web-to-print-online-designer' );
         }else {
             return $text;

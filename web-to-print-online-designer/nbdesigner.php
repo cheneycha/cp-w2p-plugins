@@ -6,7 +6,7 @@
 Plugin Name: NBDesigner PHP 8.3
 Plugin URI: https://cmsmart.net/wordpress-plugins/woocommerce-online-product-designer-plugin
 Description: A Woocommerce printing ecosystem. Custom 05/09/2024
-Version: 3.1.1
+Version: 3.1.2
 Author: NetbaseTeam
 Author URI: https://cmsmart.net/
 License: GPLv2 or later
